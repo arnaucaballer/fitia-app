@@ -12,4 +12,4 @@ Si el cambio afecta a lo que se instala (código, recursos, manifiesto o Gradle)
 3. Compila con `JAVA_HOME=/ruta/a/jdk-17 ./gradlew :app:assembleDebug`.
 4. Di la ruta `apk/fitia-<versionName>.apk`. El archivo anterior se queda.
 
-No subas el APK al repo. Versión y README entran en el commit de ese paso. El push no va en cada APK.
+No subas el APK al repo. Versión y README entran en el commit de ese paso. El merge a `main` es al acabar el cambio, no en cada APK.

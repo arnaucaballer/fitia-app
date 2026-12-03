@@ -9,13 +9,15 @@ App Android de entreno y alimentación con un chat que consulta y modifica los m
 ## Git
 
 - Rama base: `main`.
+- Para cambiar la app, parte de `main` actualizado y abre una rama. No hagas el cambio directamente en `main`.
 - Prefijos de rama, kebab-case:
   - `feat/<ambito>`
   - `fix/<ambito>`
   - `chore/<ambito>`
   - `docs/<ambito>`
-- Un bloque de trabajo = una rama = un PR. Push a GitHub; mergear a `main` cuando el bloque esté usable.
+- Un cambio = una rama = un PR.
 - No commits de claves de API, `.env`, ni secretos. La clave vive solo en Ajustes de la app (EncryptedSharedPreferences).
+- Al acabar el cambio (y el APK, si afecta a lo instalable): push de la rama, abre el PR y mézclalo en `main`.
 
 ### Commits periódicos
 
@@ -26,7 +28,7 @@ El agente hace un commit local al cerrar cada paso, sin esperar a que se lo pida
 - Si no hay cambios, no hay commit vacío.
 - Mensaje en imperativo, una o dos frases, centrado en el porqué. Mismo estilo que `git log`.
 - Fuera del commit: secretos, `.env`, APKs y `build/`.
-- El push no va en cada commit. Sigue al cerrar el bloque usable (rama + PR).
+- El push y el merge a `main` van al acabar el cambio, no en cada commit.
 
 ## Arquitectura
 
