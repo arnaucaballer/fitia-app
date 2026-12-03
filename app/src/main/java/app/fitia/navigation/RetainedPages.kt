@@ -59,7 +59,10 @@ fun <T> RetainedPages(
                         modifier = Modifier
                             .fillMaxSize()
                             .graphicsLayer {
-                                if (!active) return@graphicsLayer
+                                if (!active) {
+                                    alpha = 0f
+                                    return@graphicsLayer
+                                }
                                 val amount = motion.value.coerceIn(0f, 1f)
                                 alpha = 0.72f + (0.28f * amount)
                                 translationX = (1f - amount) * direction * 24.dp.toPx()

@@ -57,6 +57,8 @@ import app.fitia.feature.chat.ui.ChatScreen
 import app.fitia.feature.nutrition.ui.NutritionScreen
 import app.fitia.feature.settings.ui.SettingsScreen
 import app.fitia.feature.training.ui.TrainingScreen
+import app.fitia.feature.tutorial.domain.TutorialId
+import app.fitia.feature.tutorial.ui.AppTutorials
 
 @Composable
 fun FitiaApp() {
@@ -131,6 +133,14 @@ fun FitiaApp() {
                 }
             }
         }
+        AppTutorials(
+            enabled = !showSettings,
+            tab = when (selectedTab) {
+                FitiaDestination.Training -> TutorialId.Training
+                FitiaDestination.Chat -> TutorialId.Chat
+                FitiaDestination.Nutrition -> TutorialId.Nutrition
+            },
+        )
     }
 }
 

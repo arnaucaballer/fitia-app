@@ -220,8 +220,9 @@
     <string name="nutrition_placeholder">Aquí irán tu perfil, macros y el diario del día.</string>
     <string name="nutrition_tab_plan">Plan</string>
     <string name="nutrition_tab_log">Diario</string>
-    <string name="nutrition_tab_hint_plan">El plan nutricional, el perfil y los objetivos.</string>
-    <string name="nutrition_tab_hint_log">Comidas, agua y el progreso de cada día.</string>
+    <string name="nutrition_tab_hint_plan">Estás en Plan. Aquí ves tu plan nutricional, el perfil y los objetivos.</string>
+    <string name="nutrition_tab_hint_log">Estás en Diario. Aquí ves la comida de cada día.</string>
+    <string name="nutrition_plan_water">%1$d ml de agua al día</string>
     <string name="nutrition_log_needs_plan">Sin plan, el progreso no tiene objetivo. Créalo en la pestaña Plan.</string>
     <string name="nutrition_need_plan_title">Crea tu plan nutricional</string>
     <string name="nutrition_need_plan_body">Formulario + fotos del físico. La IA calibra calorías, macros y agua.</string>
@@ -315,6 +316,16 @@
     <string name="chat_confirm_food">Confirmar alimento</string>
     <string name="nutrition_meal_name">Comida</string>
     <string name="nutrition_food_photo_meal">¿En qué comida lo guardo?</string>
+    <string name="tutorial_skip">No volver a mostrar</string>
+    <string name="tutorial_ok">Entendido</string>
+    <string name="tutorial_api_title">Pon la clave de API</string>
+    <string name="tutorial_api_body">1. En el chat, pulsa el engranaje de arriba a la derecha.\n2. Elige el proveedor. Si no lo cambias, se usa OpenRouter.\n3. Pega tu clave en Clave de API.\n4. Elige un modelo o deja Automático.\n5. Pulsa Guardar. La clave se queda cifrada solo en este teléfono.</string>
+    <string name="tutorial_chat_title">Cómo usar Chat</string>
+    <string name="tutorial_chat_body">Escribe para consultar o cambiar tus entrenos y tus comidas.\nArriba a la derecha tienes un chat nuevo, el historial y los ajustes.\nEn el historial puedes abrir un chat, fijarlo, renombrarlo o borrarlo.</string>
+    <string name="tutorial_training_title">Cómo usar Entreno</string>
+    <string name="tutorial_training_body">Empezar muestra el entreno de hoy.\nCalendario asigna qué toca cada día.\nEntrenos y Planes organizan los ejercicios. Ejercicios guarda los movimientos.\nRegistrar anota el peso y las repeticiones de la sesión.</string>
+    <string name="tutorial_nutrition_title">Cómo usar Alimentación</string>
+    <string name="tutorial_nutrition_body">Plan muestra el plan nutricional, el perfil, los objetivos y los alimentos.\nDiario es la comida de cada día: el calendario, el progreso, el agua y la foto.</string>
 </resources>
 
 
