@@ -1,0 +1,14 @@
+---
+description: Cada cambio de la app va en una rama y, al terminarlo, se mergea a main
+alwaysApply: true
+---
+
+# Rama y merge a main
+
+Para cambiar la app, abre una rama y, cuando el cambio esté acabado, súbelo a `main`.
+
+1. Actualiza `main` y crea la rama desde ahí: `feat/<ambito>`, `fix/<ambito>`, `chore/<ambito>` o `docs/<ambito>`. No trabajes el cambio en `main`.
+2. Commitea en esa rama al cerrar cada paso (regla de commits periódicos).
+3. Si el cambio afecta a lo instalable, genera el APK antes de cerrar.
+4. Al acabar: `git push -u origin HEAD`, abre el PR y mézclalo en `main`.
+5. No mezcles en ese PR trabajo de otra rama ni archivos que no sean del cambio. No hagas force push.

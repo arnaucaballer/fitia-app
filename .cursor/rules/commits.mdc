@@ -1,0 +1,14 @@
+---
+description: Commit local al cerrar cada paso coherente, sin esperar a que lo pidan
+alwaysApply: true
+---
+
+# Commits periódicos
+
+Haz un commit local al cerrar cada unidad coherente (pantalla, caso de uso, fix o paso que compile). No juntes toda la sesión en un solo commit al final. No esperes a que te lo pidan.
+
+1. Mira `git status`, `git diff` y `git log -8` antes de commitear.
+2. Añade solo los archivos de ese paso. Deja fuera secretos, `.env`, APKs, `build/` y cambios ajenos que ya estuvieran sin commitear.
+3. Mensaje en imperativo, una o dos frases, centrado en el porqué.
+4. Si no hay cambios de ese paso, no hagas commit vacío.
+5. No hagas push en cada commit. Push, PR y merge a `main` van al acabar el cambio.
