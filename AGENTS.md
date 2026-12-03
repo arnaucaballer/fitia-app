@@ -17,6 +17,17 @@ App Android de entreno y alimentación con un chat que consulta y modifica los m
 - Un bloque de trabajo = una rama = un PR. Push a GitHub; mergear a `main` cuando el bloque esté usable.
 - No commits de claves de API, `.env`, ni secretos. La clave vive solo en Ajustes de la app (EncryptedSharedPreferences).
 
+### Commits periódicos
+
+El agente hace un commit local al cerrar cada paso, sin esperar a que se lo pidan. No deja toda la sesión en un único commit al final.
+
+- Una unidad coherente por commit: una pantalla, un caso de uso, un fix, o un paso que deje el proyecto compilable.
+- Solo entran los archivos de ese paso. El trabajo ajeno que ya estuviera sin commitear se queda fuera.
+- Si no hay cambios, no hay commit vacío.
+- Mensaje en imperativo, una o dos frases, centrado en el porqué. Mismo estilo que `git log`.
+- Fuera del commit: secretos, `.env`, APKs y `build/`.
+- El push no va en cada commit. Sigue al cerrar el bloque usable (rama + PR).
+
 ## Arquitectura
 
 ```
