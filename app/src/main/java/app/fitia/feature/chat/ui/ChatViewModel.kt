@@ -2,6 +2,7 @@ package app.fitia.feature.chat.ui
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import app.fitia.core.ai.AiCallPolicy
 import app.fitia.core.ai.ChatMessage
 import app.fitia.core.ai.ChatRole
 import app.fitia.feature.chat.domain.ChatOrchestrator
@@ -119,12 +120,11 @@ class ChatViewModel(
                 }.onSuccess { updated ->
                     persist(threadId, updated)
                 }.onFailure { throwable ->
-                    _error.value = throwable.message ?: "error"
+                    val friendly = AiCallPolicy.message(throwable)
+                    _error.value = friendly
                     persist(
                         threadId,
-                        prior + ChatMessage.user(trimmed) + ChatMessage.assistant(
-                            "No he podido responder ahora. Inténtalo de nuevo.",
-                        ),
+                        prior + ChatMessage.user(trimmed) + ChatMessage.assistant(friendly),
                     )
                 }
             } finally {
@@ -229,7 +229,7 @@ class ChatViewModel(
             }.onSuccess { estimate ->
                 _pendingFood.value = estimate
             }.onFailure { throwable ->
-                _error.value = throwable.message ?: "error"
+                _error.value = AiCallPolicy.message(throwable)
             }
             _isLoading.value = false
         }
@@ -262,7 +262,7 @@ class ChatViewModel(
                 _pendingFood.value = null
                 appendAssistant("He añadido ${estimate.name} a $mealName.")
             }.onFailure { throwable ->
-                _error.value = throwable.message ?: "error"
+                _error.value = AiCallPolicy.message(throwable)
             }
         }
     }

@@ -1,5 +1,6 @@
 package app.fitia.feature.training.domain
 
+import app.fitia.core.ai.AiCallPolicy
 import app.fitia.core.ai.ChatCompletionRequest
 import app.fitia.core.ai.ChatMessage
 import app.fitia.core.ai.OpenAiCompatibleClient
@@ -86,7 +87,7 @@ class TrainingPlanGenerator(
             Crea un plan de entrenamiento. Responde SOLO JSON:
             {
               "plan_name":"string",
-              "notes":"string descripción general del plan en español",
+              "notes":"una frase",
               "workouts":[
                 {
                   "name":"string",
@@ -100,12 +101,13 @@ class TrainingPlanGenerator(
             Objetivo: $goal. Días/semana: $daysPerWeek. Nivel: $level.
             $extra
             muscle_group tiene que ser uno de estos músculos, copiado igual. No inventes músculos: ${muscles.ifBlank { "ninguno" }}.
-            Usa ejercicios comunes de gimnasio. 3-6 series por ejercicio. Sin markdown.
+            Usa ejercicios comunes de gimnasio. 3-6 series por ejercicio. Notas de una frase. Sin markdown.
         """.trimIndent()
         val result = client.complete(
             settings = settings,
-            request = ChatCompletionRequest(
+                request = ChatCompletionRequest(
                 model = settings.effectiveModel,
+                maxTokens = AiCallPolicy.trainingPlan,
                 messages = listOf(
                     ChatMessage.system("Eres un entrenador personal. Solo JSON válido."),
                     ChatMessage.user(prompt),

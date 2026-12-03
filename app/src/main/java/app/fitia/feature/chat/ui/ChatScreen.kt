@@ -28,7 +28,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Text
@@ -54,6 +53,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import app.fitia.R
 import app.fitia.design.FitiaPill
+import app.fitia.design.FitiaSnackbarHost
 import app.fitia.design.FitiaSpace
 import app.fitia.design.MarkdownText
 import app.fitia.di.fitiaContainer
@@ -214,7 +214,7 @@ fun ChatScreen(
                 )
             }
         },
-        snackbarHost = { SnackbarHost(snackbar) },
+        snackbarHost = { FitiaSnackbarHost(snackbar) },
     ) { padding ->
         if (showHistory) {
             ChatHistoryList(

@@ -31,6 +31,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import app.fitia.R
+import app.fitia.core.ai.AiCallPolicy
 import app.fitia.design.FitiaCard
 import app.fitia.design.FitiaSpace
 import app.fitia.design.FitiaPrimaryButton
@@ -83,7 +84,7 @@ fun GenerateTrainingPlanScreen(
                 syncPreviewFields(plan)
             }.onFailure { t ->
                 loading = false
-                error = t.message ?: "Error"
+                error = AiCallPolicy.message(t)
             }
         }
     }
@@ -161,7 +162,7 @@ fun GenerateTrainingPlanScreen(
                                 onCreated(id)
                             }.onFailure { t ->
                                 loading = false
-                                error = t.message ?: "Error"
+                                error = AiCallPolicy.message(t)
                             }
                         }
                     },

@@ -27,7 +27,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Text
@@ -58,11 +57,13 @@ import app.fitia.design.FitiaPillChip
 import app.fitia.design.FitiaPrimaryButton
 import app.fitia.design.FitiaProgressRow
 import app.fitia.design.FitiaSecondaryButton
+import app.fitia.design.FitiaSnackbarHost
 import app.fitia.design.FitiaSectionHeader
 import app.fitia.design.ItemActionsDialog
 import app.fitia.design.fitiaClickable
 import app.fitia.di.fitiaContainer
 import app.fitia.di.fitiaViewModelFactory
+import app.fitia.feature.nutrition.domain.MacroTargets
 import app.fitia.feature.nutrition.domain.Meal
 import app.fitia.feature.nutrition.domain.MealEntry
 import app.fitia.feature.nutrition.domain.NutritionPlan
@@ -111,9 +112,7 @@ fun NutritionHomeScreen(
         onSelectedDayConsumed()
     }
     val dateLabel = mediumDateFormatter.format(LocalDate.ofEpochDay(state.dayEpochDay))
-    val totals = state.dayLog.totals
     val targets = state.targets
-    val needsPlan = state.plans.isEmpty() || targets == null
     val snackbar = remember { SnackbarHostState() }
     val deletedMessage = stringResource(R.string.deleted_snackbar)
     val undoLabel = stringResource(R.string.action_undo)
@@ -137,8 +136,8 @@ fun NutritionHomeScreen(
     }
 
     var selectedTab by rememberSaveable { mutableIntStateOf(NutritionTab.Log.ordinal) }
-    var openedTabs by remember { mutableStateOf(listOf(NutritionTab.Log)) }
-    val tab = NutritionTab.entries[selectedTab]
+    val tab = NutritionTab.entries[selectedTab.coerceIn(NutritionTab.entries.indices)]
+    var openedTabs by remember { mutableStateOf(listOf(tab)) }
 
     fun selectTab(next: NutritionTab) {
         selectedTab = next.ordinal
@@ -149,7 +148,7 @@ fun NutritionHomeScreen(
         modifier = modifier,
         containerColor = Color.Transparent,
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
-        snackbarHost = { SnackbarHost(snackbar) },
+        snackbarHost = { FitiaSnackbarHost(snackbar) },
     ) { _ ->
         Column(modifier = Modifier.fillMaxSize()) {
             NutritionTabHeader(tab = tab, onSelect = ::selectTab)
@@ -165,24 +164,22 @@ fun NutritionHomeScreen(
                 when (page) {
                     NutritionTab.Plan -> NutritionPlanPage(
                         plans = state.plans,
-                        needsPlan = needsPlan,
+                        targets = targets,
                         longPressLabel = longPressLabel,
                         onOpenPlans = onOpenPlans,
                         onCreatePlanWizard = onCreatePlanWizard,
                         onOpenProfile = onOpenProfile,
                         onOpenTargets = onOpenTargets,
+                        onOpenFoods = onOpenFoods,
                         onPlanLongClick = { pending = NutritionItemAction.PlanItem(it) },
                     )
                     NutritionTab.Log -> NutritionLogPage(
                         state = state,
                         dateLabel = dateLabel,
-                        needsPlan = needsPlan,
                         longPressLabel = longPressLabel,
                         onShiftDay = viewModel::shiftDay,
                         onOpenCalendar = onOpenCalendar,
-                        onOpenPlanTab = { selectTab(NutritionTab.Plan) },
                         onFoodPhoto = { onFoodPhoto(state.dayEpochDay) },
-                        onOpenFoods = onOpenFoods,
                         onAddEntry = onAddEntry,
                         onEditEntry = { editEntry = it },
                         onDeleteEntry = viewModel::deleteEntry,
@@ -355,20 +352,22 @@ private fun NutritionTabHeader(
 @Composable
 private fun NutritionPlanPage(
     plans: List<NutritionPlan>,
-    needsPlan: Boolean,
+    targets: MacroTargets?,
     longPressLabel: String,
     onOpenPlans: () -> Unit,
     onCreatePlanWizard: () -> Unit,
     onOpenProfile: () -> Unit,
     onOpenTargets: () -> Unit,
+    onOpenFoods: () -> Unit,
     onPlanLongClick: (NutritionPlan) -> Unit,
 ) {
+    val plan = currentNutritionPlan(plans, targets)
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
         contentPadding = FitiaSpace.page(),
         verticalArrangement = Arrangement.spacedBy(FitiaSpace.stack),
     ) {
-        if (needsPlan) {
+        if (plan == null && targets == null) {
             item(key = "need-plan") {
                 FitiaCard {
                     Text(
@@ -378,11 +377,7 @@ private fun NutritionPlanPage(
                     Text(
                         text = stringResource(R.string.nutrition_need_plan_body),
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.padding(top = FitiaSpace.related, bottom = FitiaSpace.stack),
-                    )
-                    FitiaPrimaryButton(
-                        text = stringResource(R.string.nutrition_create_plan_ai),
-                        onClick = onCreatePlanWizard,
+                        modifier = Modifier.padding(top = FitiaSpace.related),
                     )
                 }
             }
@@ -390,36 +385,58 @@ private fun NutritionPlanPage(
             item(key = "plan-header") {
                 FitiaSectionHeader(
                     title = stringResource(R.string.nutrition_section_plan),
-                    actionLabel = stringResource(R.string.see_all),
-                    onAction = onOpenPlans,
+                    actionLabel = if (plans.size > 1) stringResource(R.string.see_all) else null,
+                    onAction = if (plans.size > 1) onOpenPlans else null,
                 )
             }
-            items(plans.take(3), key = { it.id }) { plan ->
+            item(key = "current-plan") {
+                val calories = targets?.calories ?: plan?.calories ?: 0
+                val protein = (targets?.proteinGrams ?: plan?.proteinGrams ?: 0.0).toInt()
+                val carbs = (targets?.carbsGrams ?: plan?.carbsGrams ?: 0.0).toInt()
+                val fat = (targets?.fatGrams ?: plan?.fatGrams ?: 0.0).toInt()
+                val notes = plan?.notes.orEmpty()
                 FitiaCard(
-                    onClick = onOpenPlans,
-                    onLongClick = { onPlanLongClick(plan) },
+                    onClick = if (plan != null) onOpenPlans else onOpenTargets,
+                    onLongClick = if (plan != null) ({ onPlanLongClick(plan) }) else null,
                     onLongClickLabel = longPressLabel,
                 ) {
-                    Text(plan.name, style = MaterialTheme.typography.titleMedium)
+                    Text(
+                        text = plan?.name ?: stringResource(R.string.nutrition_targets),
+                        style = MaterialTheme.typography.titleLarge,
+                    )
+                    if (notes.isNotBlank()) {
+                        Text(
+                            text = notes,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.padding(top = FitiaSpace.related),
+                        )
+                    }
                     Text(
                         text = stringResource(
                             R.string.nutrition_plan_macros,
-                            plan.calories,
-                            plan.proteinGrams.toInt(),
-                            plan.carbsGrams.toInt(),
-                            plan.fatGrams.toInt(),
+                            calories,
+                            protein,
+                            carbs,
+                            fat,
                         ),
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.padding(top = FitiaSpace.related),
+                        style = MaterialTheme.typography.titleMedium,
+                        modifier = Modifier.padding(top = FitiaSpace.stack),
                     )
+                    targets?.waterMlGoal?.let { water ->
+                        Text(
+                            text = stringResource(R.string.nutrition_plan_water, water),
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.padding(top = FitiaSpace.related),
+                        )
+                    }
                 }
             }
-            item(key = "create-plan") {
-                FitiaSecondaryButton(
-                    text = stringResource(R.string.nutrition_create_plan_ai),
-                    onClick = onCreatePlanWizard,
-                )
-            }
+        }
+        item(key = "create-plan") {
+            FitiaPrimaryButton(
+                text = stringResource(R.string.nutrition_create_plan_ai),
+                onClick = onCreatePlanWizard,
+            )
         }
         item(key = "profile-targets") {
             Row(
@@ -438,20 +455,37 @@ private fun NutritionPlanPage(
                 )
             }
         }
+        item(key = "foods") {
+            FitiaSecondaryButton(
+                text = stringResource(R.string.nutrition_foods),
+                onClick = onOpenFoods,
+                modifier = Modifier.fillMaxWidth(),
+            )
+        }
     }
+}
+
+private fun currentNutritionPlan(plans: List<NutritionPlan>, targets: MacroTargets?): NutritionPlan? {
+    if (plans.isEmpty()) return null
+    if (targets != null) {
+        plans.firstOrNull { plan ->
+            plan.calories == targets.calories &&
+                plan.proteinGrams.toInt() == targets.proteinGrams.toInt() &&
+                plan.carbsGrams.toInt() == targets.carbsGrams.toInt() &&
+                plan.fatGrams.toInt() == targets.fatGrams.toInt()
+        }?.let { return it }
+    }
+    return plans.maxByOrNull { it.createdAtEpochMs }
 }
 
 @Composable
 private fun NutritionLogPage(
     state: NutritionHomeUiState,
     dateLabel: String,
-    needsPlan: Boolean,
     longPressLabel: String,
     onShiftDay: (Long) -> Unit,
     onOpenCalendar: () -> Unit,
-    onOpenPlanTab: () -> Unit,
     onFoodPhoto: () -> Unit,
-    onOpenFoods: () -> Unit,
     onAddEntry: (Long) -> Unit,
     onEditEntry: (MealEntry) -> Unit,
     onDeleteEntry: (MealEntry) -> Unit,
@@ -499,16 +533,6 @@ private fun NutritionLogPage(
                 onClick = onOpenCalendar,
                 modifier = Modifier.fillMaxWidth(),
             )
-        }
-        if (needsPlan) {
-            item(key = "needs-plan") {
-                FitiaCard(onClick = onOpenPlanTab) {
-                    Text(
-                        text = stringResource(R.string.nutrition_log_needs_plan),
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
-            }
         }
         item(key = "progress") {
             FitiaCard {
@@ -585,13 +609,6 @@ private fun NutritionLogPage(
             FitiaPrimaryButton(
                 text = stringResource(R.string.nutrition_food_photo),
                 onClick = onFoodPhoto,
-            )
-        }
-        item(key = "foods") {
-            FitiaSecondaryButton(
-                text = stringResource(R.string.nutrition_foods),
-                onClick = onOpenFoods,
-                modifier = Modifier.fillMaxWidth(),
             )
         }
         if (state.dayLog.meals.isEmpty()) {

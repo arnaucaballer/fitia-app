@@ -39,6 +39,7 @@ import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
 import app.fitia.R
+import app.fitia.core.ai.AiCallPolicy
 import app.fitia.core.images.ImageScaling
 import app.fitia.design.FitiaPrimaryButton
 import app.fitia.design.FitiaSpace
@@ -101,7 +102,7 @@ fun FoodPhotoScreen(
                 loading = false
             }.onFailure { t ->
                 loading = false
-                error = t.message ?: "Error"
+                error = AiCallPolicy.message(t)
             }
         }
     }
@@ -209,7 +210,7 @@ fun FoodPhotoScreen(
                         recalculating = false
                     }.onFailure { t ->
                         recalculating = false
-                        error = t.message ?: "Error"
+                        error = AiCallPolicy.message(t)
                     }
                 }
             },
@@ -236,7 +237,7 @@ fun FoodPhotoScreen(
                         pending = null
                         onBack()
                     }.onFailure { t ->
-                        error = t.message ?: "Error"
+                        error = AiCallPolicy.message(t)
                     }
                 }
             },

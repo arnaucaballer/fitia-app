@@ -1,5 +1,6 @@
 package app.fitia.core.ai
 
+import kotlinx.coroutines.CancellationException
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.android.Android
 import io.ktor.client.plugins.HttpTimeout
@@ -49,8 +50,44 @@ class OpenAiCompatibleClient {
 
     suspend fun complete(settings: AiSettings, request: ChatCompletionRequest): ChatCompletionResult {
         if (!settings.isConfigured) {
-            error("Falta la clave de API. Ábrela en Ajustes.")
+            error(AiCallPolicy.message(IllegalStateException("clave")))
         }
+        try {
+            return completeOnce(settings, request)
+        } catch (error: CancellationException) {
+            throw error
+        } catch (error: Exception) {
+            val retryTokens = retryTokenBudget(request.maxTokens, error.message.orEmpty())
+            if (retryTokens != null) {
+                try {
+                    return completeOnce(settings, request.copy(maxTokens = retryTokens))
+                } catch (retry: CancellationException) {
+                    throw retry
+                } catch (retry: Exception) {
+                    error(AiCallPolicy.message(retry))
+                }
+            }
+            error(AiCallPolicy.message(error))
+        }
+    }
+
+    private fun retryTokenBudget(requested: Int, raw: String): Int? {
+        val affordable = AiCallPolicy.affordableTokens(raw)
+        if (affordable != null && affordable >= AiCallPolicy.minimum && affordable < requested) {
+            return affordable
+        }
+        val lower = raw.lowercase()
+        val overflow = lower.contains("max_tokens") ||
+            lower.contains("context length") ||
+            lower.contains("maximum context") ||
+            lower.contains("too long")
+        if (overflow && requested > AiCallPolicy.minimum) {
+            return (requested / 2).coerceAtLeast(AiCallPolicy.minimum)
+        }
+        return null
+    }
+
+    private suspend fun completeOnce(settings: AiSettings, request: ChatCompletionRequest): ChatCompletionResult {
         val body = buildJsonObject {
             put("model", request.model)
             put("messages", messagesToJson(request.messages))

@@ -1,5 +1,6 @@
 package app.fitia.feature.training.domain
 
+import app.fitia.core.ai.AiCallPolicy
 import app.fitia.core.ai.ChatCompletionRequest
 import app.fitia.core.ai.ChatMessage
 import app.fitia.core.ai.OpenAiCompatibleClient
@@ -32,7 +33,7 @@ class SuggestExerciseMusclesUseCase(
             settings = settings,
             request = ChatCompletionRequest(
                 model = settings.effectiveModel,
-                maxTokens = 256,
+                maxTokens = AiCallPolicy.muscleSuggest,
                 messages = listOf(
                     ChatMessage.system(
                         "Eres un entrenador. Respondes solo JSON válido, sin markdown.",

@@ -17,6 +17,7 @@ import app.fitia.feature.nutrition.domain.NutritionRepository
 import app.fitia.feature.nutrition.domain.RecalculateTargetsUseCase
 import app.fitia.feature.nutrition.domain.SaveManualTargetsUseCase
 import app.fitia.feature.settings.data.AiSettingsStore
+import app.fitia.feature.tutorial.data.TutorialStore
 import app.fitia.feature.training.data.RoomTrainingRepository
 import app.fitia.feature.training.domain.AddExerciseToSessionUseCase
 import app.fitia.feature.training.domain.DeleteExerciseUseCase
@@ -89,6 +90,7 @@ class AppContainer(
 
     val openFoodFactsClient = OpenFoodFactsClient()
     val aiSettingsStore = AiSettingsStore(context)
+    val tutorialStore = TutorialStore(context)
     val openAiCompatibleClient = OpenAiCompatibleClient()
 
     val observeMusclesUseCase = ObserveMusclesUseCase(trainingRepository)

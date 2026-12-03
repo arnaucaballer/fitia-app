@@ -1,5 +1,6 @@
 package app.fitia.feature.nutrition.domain
 
+import app.fitia.core.ai.AiCallPolicy
 import app.fitia.core.ai.ChatCompletionRequest
 import app.fitia.core.ai.ChatContentPart
 import app.fitia.core.ai.ChatMessage
@@ -58,8 +59,8 @@ class NutritionPlanGenerator(
               "carbs_g":number,
               "fat_g":number,
               "water_ml":number,
-              "notes":"string",
-              "body_assessment":"string"
+              "notes":"una frase",
+              "body_assessment":"una frase"
             }
             Datos:
             $formSummary
@@ -74,8 +75,9 @@ class NutritionPlanGenerator(
 
         val result = client.complete(
             settings = settings,
-            request = ChatCompletionRequest(
+                request = ChatCompletionRequest(
                 model = settings.effectiveModel,
+                maxTokens = AiCallPolicy.nutritionPlan,
                 messages = listOf(
                     ChatMessage.system("Nutricionista de culturismo. Solo JSON, dentro de los rangos indicados."),
                     ChatMessage(

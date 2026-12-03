@@ -18,7 +18,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Text
@@ -42,6 +41,7 @@ import app.fitia.design.FitiaCardShape
 import app.fitia.design.FitiaPrimaryButton
 import app.fitia.design.FitiaSecondaryButton
 import app.fitia.design.FitiaSectionHeader
+import app.fitia.design.FitiaSnackbarHost
 import app.fitia.design.FitiaSpace
 import app.fitia.design.ItemActionsDialog
 import app.fitia.design.fitiaClickable
@@ -111,7 +111,7 @@ fun TrainingHomeScreen(
     Scaffold(
         modifier = modifier,
         containerColor = Color.Transparent,
-        snackbarHost = { SnackbarHost(snackbar) },
+        snackbarHost = { FitiaSnackbarHost(snackbar) },
     ) { padding ->
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
