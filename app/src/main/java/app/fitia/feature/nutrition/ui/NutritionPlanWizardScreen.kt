@@ -41,6 +41,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import app.fitia.core.images.ImageScaling
 import app.fitia.R
+import app.fitia.core.ai.AiCallPolicy
 import app.fitia.design.FitiaPrimaryButton
 import app.fitia.design.FitiaSpace
 import app.fitia.design.FitiaSecondaryButton
@@ -103,7 +104,7 @@ fun NutritionPlanWizardScreen(
                     "back" -> back = photo
                     else -> front = photo
                 }
-            }.onFailure { error = it.message ?: "Error" }
+            }.onFailure { error = AiCallPolicy.message(it) }
         }
     }
 
@@ -247,7 +248,7 @@ fun NutritionPlanWizardScreen(
                                 onCreated()
                             }.onFailure { t ->
                                 loading = false
-                                error = t.message ?: "Error"
+                                error = AiCallPolicy.message(t)
                             }
                         }
                     },

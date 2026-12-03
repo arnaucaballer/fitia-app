@@ -42,6 +42,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import app.fitia.R
+import app.fitia.core.ai.AiCallPolicy
 import app.fitia.design.FitiaPill
 import app.fitia.design.FitiaPrimaryButton
 import app.fitia.design.FitiaSecondaryButton
@@ -140,7 +141,7 @@ fun ExerciseFormDialog(
                                     selected = found
                                 }
                             }.onFailure { error ->
-                                suggestError = error.message ?: emptySuggestion
+                                suggestError = AiCallPolicy.message(error)
                             }
                         }
                     },

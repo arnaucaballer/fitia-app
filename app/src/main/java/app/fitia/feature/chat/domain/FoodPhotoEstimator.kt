@@ -1,5 +1,6 @@
 package app.fitia.feature.chat.domain
 
+import app.fitia.core.ai.AiCallPolicy
 import app.fitia.core.ai.AiSettings
 import app.fitia.core.ai.ChatCompletionRequest
 import app.fitia.core.ai.ChatContentPart
@@ -85,7 +86,7 @@ class FoodPhotoEstimator(
                     ChatMessage.system(system),
                     ChatMessage.user(text = userText, image = image),
                 ),
-                maxTokens = 1_024,
+                maxTokens = AiCallPolicy.foodPhoto,
             ),
         )
         val raw = result.message.text
