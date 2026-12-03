@@ -27,8 +27,8 @@ android {
         applicationId = "app.fitia"
         minSdk = 26
         targetSdk = 35
-        versionCode = 56
-        versionName = "0.1.56"
+        versionCode = 62
+        versionName = "0.1.62"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
