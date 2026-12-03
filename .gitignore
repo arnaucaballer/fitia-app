@@ -22,3 +22,5 @@ keystore.properties
 .env.*
 !.env.example
 /dist/
+/apk/
+/release/

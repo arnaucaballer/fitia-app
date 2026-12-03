@@ -9,7 +9,7 @@
         android:required="false" />
 
     <application
-        android:name=".FitiaApplication"
+        android:name=".FitimeterApplication"
         android:allowBackup="false"
         android:fullBackupContent="@xml/backup_rules"
         android:dataExtractionRules="@xml/data_extraction_rules"
@@ -18,13 +18,13 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:logo="@drawable/ic_launcher_brand"
         android:supportsRtl="true"
-        android:theme="@style/Theme.Fitia"
+        android:theme="@style/Theme.Fitimeter"
         android:usesCleartextTraffic="false">
         <activity
             android:name=".MainActivity"
             android:exported="true"
             android:windowSoftInputMode="adjustResize"
-            android:theme="@style/Theme.Fitia">
+            android:theme="@style/Theme.Fitimeter">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />

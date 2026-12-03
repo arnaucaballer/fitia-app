@@ -1,0 +1,50 @@
+package app.fitimeter.feature.nutrition.ui
+
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import app.fitimeter.feature.nutrition.domain.ActivityLevel
+import app.fitimeter.feature.nutrition.domain.BodyProfile
+import app.fitimeter.feature.nutrition.domain.NutritionGoal
+import app.fitimeter.feature.nutrition.domain.NutritionRepository
+import app.fitimeter.feature.nutrition.domain.RecalculateTargetsUseCase
+import app.fitimeter.feature.nutrition.domain.Sex
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
+
+class ProfileViewModel(
+    repository: NutritionRepository,
+    private val recalculateTargetsUseCase: RecalculateTargetsUseCase,
+) : ViewModel() {
+
+    val profile: StateFlow<BodyProfile?> = repository.observeProfile().stateIn(
+        scope = viewModelScope,
+        started = SharingStarted.WhileSubscribed(5_000),
+        initialValue = null,
+    )
+
+    fun save(
+        weightKg: Double,
+        heightCm: Double,
+        ageYears: Int,
+        sex: Sex,
+        activityLevel: ActivityLevel,
+        goal: NutritionGoal,
+        recalculate: Boolean,
+    ) {
+        viewModelScope.launch {
+            runCatching {
+                val profile = BodyProfile(
+                    weightKg = weightKg,
+                    heightCm = heightCm,
+                    ageYears = ageYears,
+                    sex = sex,
+                    activityLevel = activityLevel,
+                    goal = goal,
+                )
+                recalculateTargetsUseCase(profile, force = recalculate)
+            }
+        }
+    }
+}

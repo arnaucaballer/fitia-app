@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Fitia</string>
-    <string name="startup_failed">Fitia no ha podido abrir tus datos.</string>
+    <string name="app_name">Fitimeter</string>
+    <string name="startup_failed">Fitimeter no ha podido abrir tus datos.</string>
     <string name="nav_training">Entreno</string>
     <string name="nav_chat">Chat</string>
     <string name="nav_nutrition">Alimentación</string>
@@ -198,7 +198,7 @@
     <string name="long_press_action">Editar o eliminar</string>
     <string name="action_see_all">Ver todo</string>
     <string name="chat_title">Chat</string>
-    <string name="chat_placeholder">Hablo de entreno, alimentación y de cómo usar Fitia. Pídeme que cree o cambie algo y lo haré al momento.</string>
+    <string name="chat_placeholder">Hablo de entreno, alimentación y de cómo usar Fitimeter. Pídeme que cree o cambie algo y lo haré al momento.</string>
     <string name="chat_input_hint">Escribe un mensaje…</string>
     <string name="chat_send">Enviar</string>
     <string name="chat_new">Nuevo chat</string>
