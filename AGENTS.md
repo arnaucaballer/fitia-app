@@ -1,8 +1,8 @@
-# AGENTS.md — Fitia
+# AGENTS.md — Fitimeter
 
 Reglas para agentes y personas que toquen este repositorio.
 
-## Qué es Fitia
+## Qué es Fitimeter
 
 App Android de entreno y alimentación con un chat que consulta y modifica los mismos datos que la UI. Un solo módulo (`app`), Kotlin, Jetpack Compose, Room en el dispositivo. Sin cuentas ni sincronización en la nube.
 
@@ -33,7 +33,7 @@ El agente hace un commit local al cerrar cada paso, sin esperar a que se lo pida
 ## Arquitectura
 
 ```
-app/src/main/java/app/fitia/
+app/src/main/java/app/fitimeter/
   navigation/       navegación y destinos
   design/           tema, tipografía, color
   core/database/    Room, entidades, DAOs
@@ -78,8 +78,8 @@ Reglas:
 
 ## Build y APK
 
-- `applicationId`: `app.fitia`
+- `applicationId`: `app.fitimeter`
 - minSdk 26, compileSdk 35, JDK 17.
-- APK de entrega: `apk/fitia-<versionName>.apk`. `assembleDebug` lo copia ahí. Al cambiar `versionName` el archivo nuevo convive con los anteriores.
+- APK de entrega: `apk/fitimeter-<versionName>.apk`. `assembleDebug` lo copia ahí. Al cambiar `versionName` el archivo nuevo convive con los anteriores.
 - Cada cambio que afecte a lo instalable termina con versión nueva y APK generado (`JAVA_HOME=/ruta/a/jdk-17 ./gradlew :app:assembleDebug`).
 - No subir APKs ni carpetas `build/` al repo.

@@ -1,4 +1,4 @@
-# Fitia
+# Fitimeter
 
 App Android de entreno y alimentación con asistente de IA.
 
@@ -19,7 +19,7 @@ printf 'sdk.dir=%s\n' "$ANDROID_HOME" > local.properties
 ./gradlew :app:assembleDebug
 ```
 
-El APK de entrega queda en `apk/fitia-<versión>.apk` (ahora `apk/fitia-0.1.62.apk`). Al subir `versionName` se genera un archivo nuevo y el anterior se queda. Cópialo al teléfono e instálalo (orígenes desconocidos activados). Este APK usa el identificador `app.fitia`: no sustituye a una instalación anterior con otro identificador.
+El APK de entrega queda en `apk/fitimeter-<versión>.apk` (ahora `apk/fitimeter-0.1.62.apk`). Al subir `versionName` se genera un archivo nuevo y el anterior se queda. Cópialo al teléfono e instálalo (orígenes desconocidos activados). Este APK usa el identificador `app.fitimeter`: no sustituye a una instalación anterior con otro identificador.
 
 ## Clave de IA
 

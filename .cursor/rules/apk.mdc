@@ -8,8 +8,8 @@ alwaysApply: true
 Si el cambio afecta a lo que se instala (código, recursos, manifiesto o Gradle), termina generando el APK. No hace falta si solo respondes una pregunta o tocas documentación.
 
 1. Sube `versionCode` en 1 y el parche de `versionName` (`0.1.x`) en `app/build.gradle.kts`.
-2. Actualiza en el README la ruta de ejemplo `apk/fitia-<versionName>.apk`.
+2. Actualiza en el README la ruta de ejemplo `apk/fitimeter-<versionName>.apk`.
 3. Compila con `JAVA_HOME=/ruta/a/jdk-17 ./gradlew :app:assembleDebug`.
-4. Di la ruta `apk/fitia-<versionName>.apk`. El archivo anterior se queda.
+4. Di la ruta `apk/fitimeter-<versionName>.apk`. El archivo anterior se queda.
 
 No subas el APK al repo. Versión y README entran en el commit de ese paso. El merge a `main` es al acabar el cambio, no en cada APK.

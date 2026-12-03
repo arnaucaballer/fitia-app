@@ -20,11 +20,11 @@ if (hasReleaseKeystore) {
 }
 
 android {
-    namespace = "app.fitia"
+    namespace = "app.fitimeter"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "app.fitia"
+        applicationId = "app.fitimeter"
         minSdk = 26
         targetSdk = 35
         versionCode = 62
@@ -98,7 +98,7 @@ tasks.matching { it.name == "assembleDebug" }.configureEach {
         val apk = layout.buildDirectory.file("outputs/apk/debug/app-debug.apk").get().asFile
         val folder = rootProject.layout.projectDirectory.dir("apk").asFile
         folder.mkdirs()
-        apk.copyTo(folder.resolve("fitia-$version.apk"), overwrite = true)
+        apk.copyTo(folder.resolve("fitimeter-$version.apk"), overwrite = true)
     }
 }
 

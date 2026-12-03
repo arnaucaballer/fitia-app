@@ -20,5 +20,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Fitia"
+rootProject.name = "Fitimeter"
 include(":app")
